@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"cards_service/contact-service/internal/models"
+
 	"github.com/redis/go-redis/v9"
 )
 
@@ -44,9 +45,7 @@ func (c *ContactCache) Get(ctx context.Context, id int64) (*models.Contact, erro
 	if err := json.Unmarshal(data, &contact); err != nil {
 		return nil, err
 	}
-	if contact.ID != id {
-		return nil, fmt.Errorf("неверный ID контакта в кэше")
-	}
+
 	return &contact, nil
 }
 

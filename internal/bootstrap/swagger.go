@@ -13,11 +13,22 @@ var swaggerJSON []byte
 //go:embed swagger.html
 var swaggerPage []byte
 
+//go:embed imports.swagger.json
+var importsJSON []byte
+
 func withSwagger(gateway http.Handler) http.Handler {
+	return swaggerHandler(gateway, swaggerJSON)
+}
+
+func ImportSwagger(gateway http.Handler) http.Handler {
+	return swaggerHandler(gateway, importsJSON)
+}
+
+func swaggerHandler(gateway http.Handler, spec []byte) http.Handler {
 	router := http.NewServeMux()
 	router.HandleFunc("/swagger.json", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
-		w.Write(swaggerJSON)
+		w.Write(spec)
 	})
 	assets := http.StripPrefix("/docs/", http.FileServer(http.FS(swaggerFiles.FS)))
 	router.HandleFunc("/docs/", func(w http.ResponseWriter, r *http.Request) {

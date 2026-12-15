@@ -19,7 +19,13 @@ try {
     $spec.definitions.v1CreateContactRequest | Add-Member required @('name','phone')
     $spec.definitions.v1CheckDuplicateRequest | Add-Member required @('phone')
     [IO.File]::WriteAllText((Resolve-Path $path).Path, ($spec | ConvertTo-Json -Depth 40), [Text.UTF8Encoding]::new($false))
+    protoc -Iapi/imports -Iapi --go_out=paths=source_relative:internal/cardimport/pb --go-grpc_out=paths=source_relative:internal/cardimport/pb --grpc-gateway_out=paths=source_relative:internal/cardimport/pb --openapiv2_out=internal/bootstrap api/imports/imports.proto
+    if ($LASTEXITCODE) { throw 'Error generating imports API' }
+    $path = 'internal/bootstrap/imports.swagger.json'
+    $spec = Get-Content $path -Raw -Encoding UTF8 | ConvertFrom-Json
+    $spec.info.title = 'Импорт визиток'
+    $spec.info.version = '1.0'
+    [IO.File]::WriteAllText((Resolve-Path $path).Path, ($spec | ConvertTo-Json -Depth 40), [Text.UTF8Encoding]::new($false))
 } finally {
     Pop-Location
 }
-

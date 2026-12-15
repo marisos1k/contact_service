@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package imports.v1;
+
+option go_package = "cards_service/contact-service/internal/cardimport/pb";
+
+import "google/api/annotations.proto";
+
+service CardImportService {
+    // Импортировать визитку (заглушка генерирует случайный контакт)
+    rpc ImportCard(ImportCardRequest) returns (CardImport) {
+        option (google.api.http) = {
+            post: "/imports"
+            body: "*"
+        };
+    }
+
+    // Получить результат импорта
+    rpc GetImport(GetImportRequest) returns (CardImport) {
+        option (google.api.http) = { get: "/imports/{id}" };
+    }
+
+    // История импортов
+    rpc GetImports(GetImportsRequest) returns (GetImportsResponse) {
+        option (google.api.http) = { get: "/imports" };
+    }
+}
+
+message ImportCardRequest {
+    string image = 1;
+}
+
+message GetImportRequest {
+    int64 id = 1;
+}
+
+message GetImportsRequest {}
+
+message CardImport {
+    int64 id = 1;
+    string name = 2;
+    string phone = 3;
+    string status = 4;
+    int64 contact_id = 5;
+}
+
+message GetImportsResponse {
+    repeated CardImport imports = 1;
+}

@@ -42,6 +42,10 @@ type ContactServiceSettings struct {
 }
 
 func LoadConfig(filename string) (*Config, error) {
+	if filename == "" {
+		filename = "config.yaml"
+	}
+
 	data, err := os.ReadFile(filename)
 	if err != nil {
 		return nil, fmt.Errorf(
