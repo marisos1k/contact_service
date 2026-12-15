@@ -10,11 +10,13 @@ import (
 
 func InitContactService(
 	storage *pgstorage.PGStorage,
+	cache contactService.ContactCache,
 	cfg *config.Config,
 ) *contactService.ContactService {
 
 	return contactService.NewContactService(
 		context.Background(),
+		cache,
 		storage,
 		cfg.ContactServiceSettings.MinNameLen,
 		cfg.ContactServiceSettings.MaxNameLen,

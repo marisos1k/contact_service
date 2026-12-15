@@ -7,7 +7,13 @@ import (
 	"go.yaml.in/yaml/v4"
 )
 
+type RedisConfig struct {
+	Address    string `yaml:"address"`
+	TTLMinutes int    `yaml:"ttl_minutes"`
+}
+
 type Config struct {
+	Redis                  RedisConfig            `yaml:"redis"`
 	Database               DatabaseConfig         `yaml:"database"`
 	Kafka                  KafkaConfig            `yaml:"kafka"`
 	ContactServiceSettings ContactServiceSettings `yaml:"ContactServiceSettings"`
@@ -51,5 +57,11 @@ func LoadConfig(filename string) (*Config, error) {
 		)
 	}
 
+	if config.Redis.Address == "" {
+		config.Redis.Address = "127.0.0.1:6379"
+	}
+	if config.Redis.TTLMinutes <= 0 {
+		config.Redis.TTLMinutes = 10
+	}
 	return &config, nil
 }

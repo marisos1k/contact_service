@@ -142,6 +142,390 @@ func (x *CreateContactResponse) GetId() int64 {
 	return 0
 }
 
+type GetContactByIDRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetContactByIDRequest) Reset() {
+	*x = GetContactByIDRequest{}
+	mi := &file_contacts_contacts_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetContactByIDRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetContactByIDRequest) ProtoMessage() {}
+
+func (x *GetContactByIDRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_contacts_contacts_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetContactByIDRequest.ProtoReflect.Descriptor instead.
+func (*GetContactByIDRequest) Descriptor() ([]byte, []int) {
+	return file_contacts_contacts_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *GetContactByIDRequest) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+type GetContactsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetContactsRequest) Reset() {
+	*x = GetContactsRequest{}
+	mi := &file_contacts_contacts_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetContactsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetContactsRequest) ProtoMessage() {}
+
+func (x *GetContactsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_contacts_contacts_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetContactsRequest.ProtoReflect.Descriptor instead.
+func (*GetContactsRequest) Descriptor() ([]byte, []int) {
+	return file_contacts_contacts_proto_rawDescGZIP(), []int{3}
+}
+
+type GetContactsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Contacts      []*Contact             `protobuf:"bytes,1,rep,name=contacts,proto3" json:"contacts,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetContactsResponse) Reset() {
+	*x = GetContactsResponse{}
+	mi := &file_contacts_contacts_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetContactsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetContactsResponse) ProtoMessage() {}
+
+func (x *GetContactsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_contacts_contacts_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetContactsResponse.ProtoReflect.Descriptor instead.
+func (*GetContactsResponse) Descriptor() ([]byte, []int) {
+	return file_contacts_contacts_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *GetContactsResponse) GetContacts() []*Contact {
+	if x != nil {
+		return x.Contacts
+	}
+	return nil
+}
+
+type Contact struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Phone         string                 `protobuf:"bytes,3,opt,name=phone,proto3" json:"phone,omitempty"`
+	Email         string                 `protobuf:"bytes,4,opt,name=email,proto3" json:"email,omitempty"`
+	Company       string                 `protobuf:"bytes,5,opt,name=company,proto3" json:"company,omitempty"`
+	Position      string                 `protobuf:"bytes,6,opt,name=position,proto3" json:"position,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Contact) Reset() {
+	*x = Contact{}
+	mi := &file_contacts_contacts_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Contact) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Contact) ProtoMessage() {}
+
+func (x *Contact) ProtoReflect() protoreflect.Message {
+	mi := &file_contacts_contacts_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Contact.ProtoReflect.Descriptor instead.
+func (*Contact) Descriptor() ([]byte, []int) {
+	return file_contacts_contacts_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *Contact) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *Contact) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Contact) GetPhone() string {
+	if x != nil {
+		return x.Phone
+	}
+	return ""
+}
+
+func (x *Contact) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *Contact) GetCompany() string {
+	if x != nil {
+		return x.Company
+	}
+	return ""
+}
+
+func (x *Contact) GetPosition() string {
+	if x != nil {
+		return x.Position
+	}
+	return ""
+}
+
+type DeleteContactRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteContactRequest) Reset() {
+	*x = DeleteContactRequest{}
+	mi := &file_contacts_contacts_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteContactRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteContactRequest) ProtoMessage() {}
+
+func (x *DeleteContactRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_contacts_contacts_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteContactRequest.ProtoReflect.Descriptor instead.
+func (*DeleteContactRequest) Descriptor() ([]byte, []int) {
+	return file_contacts_contacts_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *DeleteContactRequest) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+type DeleteContactResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteContactResponse) Reset() {
+	*x = DeleteContactResponse{}
+	mi := &file_contacts_contacts_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteContactResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteContactResponse) ProtoMessage() {}
+
+func (x *DeleteContactResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_contacts_contacts_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteContactResponse.ProtoReflect.Descriptor instead.
+func (*DeleteContactResponse) Descriptor() ([]byte, []int) {
+	return file_contacts_contacts_proto_rawDescGZIP(), []int{7}
+}
+
+type CheckDuplicateRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Phone         string                 `protobuf:"bytes,1,opt,name=phone,proto3" json:"phone,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CheckDuplicateRequest) Reset() {
+	*x = CheckDuplicateRequest{}
+	mi := &file_contacts_contacts_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CheckDuplicateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CheckDuplicateRequest) ProtoMessage() {}
+
+func (x *CheckDuplicateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_contacts_contacts_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CheckDuplicateRequest.ProtoReflect.Descriptor instead.
+func (*CheckDuplicateRequest) Descriptor() ([]byte, []int) {
+	return file_contacts_contacts_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *CheckDuplicateRequest) GetPhone() string {
+	if x != nil {
+		return x.Phone
+	}
+	return ""
+}
+
+type CheckDuplicateResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Exists        bool                   `protobuf:"varint,1,opt,name=exists,proto3" json:"exists,omitempty"`
+	ContactId     int64                  `protobuf:"varint,2,opt,name=contact_id,json=contactId,proto3" json:"contact_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CheckDuplicateResponse) Reset() {
+	*x = CheckDuplicateResponse{}
+	mi := &file_contacts_contacts_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CheckDuplicateResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CheckDuplicateResponse) ProtoMessage() {}
+
+func (x *CheckDuplicateResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_contacts_contacts_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CheckDuplicateResponse.ProtoReflect.Descriptor instead.
+func (*CheckDuplicateResponse) Descriptor() ([]byte, []int) {
+	return file_contacts_contacts_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *CheckDuplicateResponse) GetExists() bool {
+	if x != nil {
+		return x.Exists
+	}
+	return false
+}
+
+func (x *CheckDuplicateResponse) GetContactId() int64 {
+	if x != nil {
+		return x.ContactId
+	}
+	return 0
+}
+
 var File_contacts_contacts_proto protoreflect.FileDescriptor
 
 const file_contacts_contacts_proto_rawDesc = "" +
@@ -154,9 +538,34 @@ const file_contacts_contacts_proto_rawDesc = "" +
 	"\acompany\x18\x04 \x01(\tR\acompany\x12\x1a\n" +
 	"\bposition\x18\x05 \x01(\tR\bposition\"'\n" +
 	"\x15CreateContactResponse\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x03R\x02id2~\n" +
-	"\x0eContactService\x12l\n" +
-	"\rCreateContact\x12!.contacts.v1.CreateContactRequest\x1a\".contacts.v1.CreateContactResponse\"\x14\x82\xd3\xe4\x93\x02\x0e:\x01*\"\t/contactsB4Z2cards_service/contact-service/internal/pb/contactsb\x06proto3"
+	"\x02id\x18\x01 \x01(\x03R\x02id\"'\n" +
+	"\x15GetContactByIDRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\"\x14\n" +
+	"\x12GetContactsRequest\"G\n" +
+	"\x13GetContactsResponse\x120\n" +
+	"\bcontacts\x18\x01 \x03(\v2\x14.contacts.v1.ContactR\bcontacts\"\x8f\x01\n" +
+	"\aContact\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
+	"\x05phone\x18\x03 \x01(\tR\x05phone\x12\x14\n" +
+	"\x05email\x18\x04 \x01(\tR\x05email\x12\x18\n" +
+	"\acompany\x18\x05 \x01(\tR\acompany\x12\x1a\n" +
+	"\bposition\x18\x06 \x01(\tR\bposition\"&\n" +
+	"\x14DeleteContactRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\"\x17\n" +
+	"\x15DeleteContactResponse\"-\n" +
+	"\x15CheckDuplicateRequest\x12\x14\n" +
+	"\x05phone\x18\x01 \x01(\tR\x05phone\"O\n" +
+	"\x16CheckDuplicateResponse\x12\x16\n" +
+	"\x06exists\x18\x01 \x01(\bR\x06exists\x12\x1d\n" +
+	"\n" +
+	"contact_id\x18\x02 \x01(\x03R\tcontactId2\x92\x04\n" +
+	"\x0eContactService\x12Y\n" +
+	"\x0eCheckDuplicate\x12\".contacts.v1.CheckDuplicateRequest\x1a#.contacts.v1.CheckDuplicateResponse\x12l\n" +
+	"\rCreateContact\x12!.contacts.v1.CreateContactRequest\x1a\".contacts.v1.CreateContactResponse\"\x14\x82\xd3\xe4\x93\x02\x0e:\x01*\"\t/contacts\x12b\n" +
+	"\x0eGetContactByID\x12\".contacts.v1.GetContactByIDRequest\x1a\x14.contacts.v1.Contact\"\x16\x82\xd3\xe4\x93\x02\x10\x12\x0e/contacts/{id}\x12n\n" +
+	"\rDeleteContact\x12!.contacts.v1.DeleteContactRequest\x1a\".contacts.v1.DeleteContactResponse\"\x16\x82\xd3\xe4\x93\x02\x10*\x0e/contacts/{id}\x12c\n" +
+	"\vGetContacts\x12\x1f.contacts.v1.GetContactsRequest\x1a .contacts.v1.GetContactsResponse\"\x11\x82\xd3\xe4\x93\x02\v\x12\t/contactsB4Z2cards_service/contact-service/internal/pb/contactsb\x06proto3"
 
 var (
 	file_contacts_contacts_proto_rawDescOnce sync.Once
@@ -170,19 +579,36 @@ func file_contacts_contacts_proto_rawDescGZIP() []byte {
 	return file_contacts_contacts_proto_rawDescData
 }
 
-var file_contacts_contacts_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_contacts_contacts_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_contacts_contacts_proto_goTypes = []any{
-	(*CreateContactRequest)(nil),  // 0: contacts.v1.CreateContactRequest
-	(*CreateContactResponse)(nil), // 1: contacts.v1.CreateContactResponse
+	(*CreateContactRequest)(nil),   // 0: contacts.v1.CreateContactRequest
+	(*CreateContactResponse)(nil),  // 1: contacts.v1.CreateContactResponse
+	(*GetContactByIDRequest)(nil),  // 2: contacts.v1.GetContactByIDRequest
+	(*GetContactsRequest)(nil),     // 3: contacts.v1.GetContactsRequest
+	(*GetContactsResponse)(nil),    // 4: contacts.v1.GetContactsResponse
+	(*Contact)(nil),                // 5: contacts.v1.Contact
+	(*DeleteContactRequest)(nil),   // 6: contacts.v1.DeleteContactRequest
+	(*DeleteContactResponse)(nil),  // 7: contacts.v1.DeleteContactResponse
+	(*CheckDuplicateRequest)(nil),  // 8: contacts.v1.CheckDuplicateRequest
+	(*CheckDuplicateResponse)(nil), // 9: contacts.v1.CheckDuplicateResponse
 }
 var file_contacts_contacts_proto_depIdxs = []int32{
-	0, // 0: contacts.v1.ContactService.CreateContact:input_type -> contacts.v1.CreateContactRequest
-	1, // 1: contacts.v1.ContactService.CreateContact:output_type -> contacts.v1.CreateContactResponse
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	5, // 0: contacts.v1.GetContactsResponse.contacts:type_name -> contacts.v1.Contact
+	8, // 1: contacts.v1.ContactService.CheckDuplicate:input_type -> contacts.v1.CheckDuplicateRequest
+	0, // 2: contacts.v1.ContactService.CreateContact:input_type -> contacts.v1.CreateContactRequest
+	2, // 3: contacts.v1.ContactService.GetContactByID:input_type -> contacts.v1.GetContactByIDRequest
+	6, // 4: contacts.v1.ContactService.DeleteContact:input_type -> contacts.v1.DeleteContactRequest
+	3, // 5: contacts.v1.ContactService.GetContacts:input_type -> contacts.v1.GetContactsRequest
+	9, // 6: contacts.v1.ContactService.CheckDuplicate:output_type -> contacts.v1.CheckDuplicateResponse
+	1, // 7: contacts.v1.ContactService.CreateContact:output_type -> contacts.v1.CreateContactResponse
+	5, // 8: contacts.v1.ContactService.GetContactByID:output_type -> contacts.v1.Contact
+	7, // 9: contacts.v1.ContactService.DeleteContact:output_type -> contacts.v1.DeleteContactResponse
+	4, // 10: contacts.v1.ContactService.GetContacts:output_type -> contacts.v1.GetContactsResponse
+	6, // [6:11] is the sub-list for method output_type
+	1, // [1:6] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_contacts_contacts_proto_init() }
@@ -196,7 +622,7 @@ func file_contacts_contacts_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_contacts_contacts_proto_rawDesc), len(file_contacts_contacts_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -15,8 +15,11 @@ func main() {
 
 	}
 	contactStorage := bootstrap.InitPGStorage(cfg)
-	contactService := bootstrap.InitContactService(contactStorage, cfg)
-	contactInfoProcessor := bootstrap.InitContactInfoProcessor(contactService)
+	contactCache := bootstrap.InitRedisCache(cfg)
+	contactService := bootstrap.InitContactService(contactStorage, contactCache, cfg)
+	contactProducer := bootstrap.InitContactProducer(cfg)
+	defer contactProducer.Close()
+	contactInfoProcessor := bootstrap.InitContactInfoProcessor(contactService, contactProducer)
 	contactInfoUpsertConsumer := bootstrap.InitContactInfoUpsertConsumer(cfg, contactInfoProcessor)
 	contactAPI := bootstrap.InitContactServiceAPI(contactService)
 	bootstrap.AppRun(contactAPI, contactInfoUpsertConsumer)

@@ -15,3 +15,6 @@ kafka:
 ContactServiceSettings:
   minNameLen: 1
   maxNameLen: 100
+redis:
+  address: "127.0.0.1:6379"
+  ttl_minutes: 10

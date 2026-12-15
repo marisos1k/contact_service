@@ -12,7 +12,9 @@ import (
 
 	"github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials/insecure"
+	"google.golang.org/grpc/status"
 )
 
 func AppRun(
@@ -60,24 +62,37 @@ func runGatewayServer() error {
 
 	mux := runtime.NewServeMux()
 
-	opts := []grpc.DialOption{
-		grpc.WithTransportCredentials(
-			insecure.NewCredentials(),
-		),
-	}
-
-	err := pb.RegisterContactServiceHandlerFromEndpoint(
-		ctx,
-		mux,
-		"127.0.0.1:50051",
-		opts,
-	)
-
+	conn, err := grpc.NewClient("127.0.0.1:50051", grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
 		return err
 	}
-
+	defer conn.Close()
+	if err := registerRoutes(ctx, mux, conn); err != nil {
+		return err
+	}
 	slog.Info("REST Gateway запущен на порту 8080")
+	slog.Info("Swagger UI: http://127.0.0.1:8080/docs/")
+	return http.ListenAndServe("127.0.0.1:8080", withSwagger(mux))
+}
 
-	return http.ListenAndServe("127.0.0.1:8080", mux)
+func registerRoutes(ctx context.Context, mux *runtime.ServeMux, conn *grpc.ClientConn) error {
+	if err := pb.RegisterContactServiceHandler(ctx, mux, conn); err != nil {
+		return err
+	}
+
+	client := pb.NewContactServiceClient(conn)
+	return mux.HandlePath(http.MethodPost, "/contacts/check-duplicate", func(w http.ResponseWriter, r *http.Request, _ map[string]string) {
+		in, out := runtime.MarshalerForRequest(mux, r)
+		var req pb.CheckDuplicateRequest
+		if err := in.NewDecoder(r.Body).Decode(&req); err != nil {
+			runtime.HTTPError(r.Context(), mux, out, w, r, status.Error(codes.InvalidArgument, "Проверьте JSON запроса"))
+			return
+		}
+		result, err := client.CheckDuplicate(r.Context(), &req)
+		if err != nil {
+			runtime.HTTPError(r.Context(), mux, out, w, r, err)
+			return
+		}
+		runtime.ForwardResponseMessage(r.Context(), mux, out, w, r, result)
+	})
 }

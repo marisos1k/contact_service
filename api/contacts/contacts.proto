@@ -8,7 +8,10 @@ option go_package =
 import "google/api/annotations.proto";
 
 service ContactService {
+    // Проверить, есть ли контакт с таким номером телефона
+    rpc CheckDuplicate(CheckDuplicateRequest) returns (CheckDuplicateResponse);
 
+    // Создать контакт
     rpc CreateContact(CreateContactRequest)
         returns (CreateContactResponse) {
 
@@ -17,7 +20,31 @@ service ContactService {
             body: "*"
         };
     }
+    // Получить контакт по ID
+    rpc GetContactByID(GetContactByIDRequest)
+        returns (Contact) {
+
+        option (google.api.http) = {
+            get: "/contacts/{id}"
+        };
+    }
+    // Удалить контакт по ID
+    rpc DeleteContact(DeleteContactRequest) returns (DeleteContactResponse) {
+        option (google.api.http) = {
+            delete: "/contacts/{id}"
+        };
+    }
+
+    // Получить все контакты
+    rpc GetContacts(GetContactsRequest)
+        returns (GetContactsResponse) {
+
+        option (google.api.http) = {
+            get: "/contacts"
+        };
+    }
 }
+
 
 message CreateContactRequest {
     string name = 1;
@@ -30,3 +57,39 @@ message CreateContactRequest {
 message CreateContactResponse {
     int64 id = 1;
 }
+
+message GetContactByIDRequest {
+    int64 id = 1;
+}
+
+message GetContactsRequest{
+}
+
+message GetContactsResponse {
+    repeated Contact contacts = 1;
+}
+
+message Contact {
+    int64 id = 1;
+    string name = 2;
+    string phone = 3;
+    string email = 4;
+    string company = 5;
+    string position = 6;
+}
+
+message DeleteContactRequest {
+    int64 id = 1;
+}
+
+message DeleteContactResponse {}
+
+message CheckDuplicateRequest {
+    string phone = 1;
+}
+
+message CheckDuplicateResponse {
+    bool exists = 1;
+    int64 contact_id = 2;
+}
+

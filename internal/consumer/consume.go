@@ -23,17 +23,21 @@ func (c *ContactInfoUpsertConsumer) Consume(ctx context.Context) {
 	for {
 		msg, err := r.ReadMessage(ctx)
 		if err != nil {
-			slog.Error("ContactInfoUpsertConsumer.consume error", "error", err.Error())
-		}
-		var contactInfo *models.Contact
-		err = json.Unmarshal(msg.Value, &contactInfo)
-		if err != nil {
-			slog.Error("parce", "error", err)
+			if ctx.Err() != nil {
+				return
+			}
+			slog.Error("Ошибка чтения Kafka", "error", err)
 			continue
 		}
-		_, err = c.contactInfoProcessor.Handle(ctx, contactInfo)
-		if err != nil {
-			slog.Error("Handle", "error", err)
+
+		var request models.ContactCreateRequested
+		if err := json.Unmarshal(msg.Value, &request); err != nil {
+			slog.Error("Ошибка разбора запроса на создание контакта", "error", err)
+			continue
+		}
+
+		if err := c.contactInfoProcessor.Handle(ctx, &request); err != nil {
+			slog.Error("Ошибка обработки контакта", "import_id", request.ImportID, "error", err)
 		}
 	}
 }

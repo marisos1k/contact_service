@@ -1,0 +1,6 @@
+type: google.api.Service
+http:
+  rules:
+    - selector: contacts.v1.ContactService.CheckDuplicate
+      post: /contacts/check-duplicate
+      body: "*"

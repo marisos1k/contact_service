@@ -6,7 +6,7 @@ import (
 )
 
 type contactInfoProcessor interface {
-	Handle(ctx context.Context, contactInfo *models.Contact) (int64, error)
+	Handle(ctx context.Context, request *models.ContactCreateRequested) error
 }
 
 type ContactInfoUpsertConsumer struct {
