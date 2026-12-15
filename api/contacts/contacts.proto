@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package contacts.v1;
+
+option go_package =
+    "cards_service/contact-service/internal/pb/contacts";
+
+import "google/api/annotations.proto";
+
+service ContactService {
+
+    rpc CreateContact(CreateContactRequest)
+        returns (CreateContactResponse) {
+
+        option (google.api.http) = {
+            post: "/contacts"
+            body: "*"
+        };
+    }
+}
+
+message CreateContactRequest {
+    string name = 1;
+    string phone = 2;
+    string email = 3;
+    string company = 4;
+    string position = 5;
+}
+
+message CreateContactResponse {
+    int64 id = 1;
+}

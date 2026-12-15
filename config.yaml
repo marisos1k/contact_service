@@ -1,0 +1,17 @@
+database:
+  host: "localhost"
+  port: 5432
+  username: "postgres"
+  password: "1234"
+  name: "contacts"
+  ssl_mode: "disable"
+
+kafka:
+  host: "localhost"
+  port: 9092
+  contact_info_upsert_topic_name: "contact.create.requested"
+  contact_info_event_topic_name: "contact.create.completed"
+
+ContactServiceSettings:
+  minNameLen: 1
+  maxNameLen: 100
