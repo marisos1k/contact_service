@@ -17,11 +17,15 @@ func main() {
 	contactStorage := bootstrap.InitPGStorage(cfg)
 	contactCache := bootstrap.InitRedisCache(cfg)
 	contactService := bootstrap.InitContactService(contactStorage, contactCache, cfg)
+	contactAPI := bootstrap.InitContactServiceAPI(contactService)
+	if os.Getenv("BOOK_ONLY") == "1" {
+		bootstrap.AppRun(contactAPI, nil)
+		return
+	}
 	contactProducer := bootstrap.InitContactProducer(cfg)
 	defer contactProducer.Close()
 	contactInfoProcessor := bootstrap.InitContactInfoProcessor(contactService, contactProducer)
 	contactInfoUpsertConsumer := bootstrap.InitContactInfoUpsertConsumer(cfg, contactInfoProcessor)
-	contactAPI := bootstrap.InitContactServiceAPI(contactService)
 	bootstrap.AppRun(contactAPI, contactInfoUpsertConsumer)
 
 }

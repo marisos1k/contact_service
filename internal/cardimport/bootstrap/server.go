@@ -35,7 +35,7 @@ func runGRPCServer(api pb.CardImportServiceServer) error {
 		return err
 	}
 
-	server := grpc.NewServer()
+	server := grpc.NewServer(grpc.MaxRecvMsgSize(14 << 20))
 	pb.RegisterCardImportServiceServer(server, api)
 	slog.Info("gRPC-сервер импорта запущен на порту 50052")
 	return server.Serve(listener)
@@ -51,5 +51,5 @@ func runGatewayServer() error {
 	}
 
 	slog.Info("Swagger UI: http://127.0.0.1:8082/docs/")
-	return http.ListenAndServe("127.0.0.1:8082", docs.ImportSwagger(mux))
+	return http.ListenAndServe("127.0.0.1:8082", http.MaxBytesHandler(docs.ImportSwagger(mux), 14<<20))
 }

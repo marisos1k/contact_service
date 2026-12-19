@@ -8,7 +8,7 @@ import (
 )
 
 type importService interface {
-	ImportCard(ctx context.Context) (*models.CardImport, error)
+	ImportCard(ctx context.Context, image string) (*models.CardImport, error)
 	GetImport(ctx context.Context, id int64) (*models.CardImport, error)
 	GetImports(ctx context.Context) ([]*models.CardImport, error)
 }

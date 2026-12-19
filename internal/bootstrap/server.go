@@ -22,7 +22,9 @@ func AppRun(
 	contactConsumer *consumer.ContactInfoUpsertConsumer,
 ) {
 
-	go contactConsumer.Consume(context.Background())
+	if contactConsumer != nil {
+		go contactConsumer.Consume(context.Background())
+	}
 
 	go func() {
 		if err := runGRPCServer(api); err != nil {
@@ -72,7 +74,7 @@ func runGatewayServer() error {
 	}
 	slog.Info("REST Gateway запущен на порту 8080")
 	slog.Info("Swagger UI: http://127.0.0.1:8080/docs/")
-	return http.ListenAndServe("127.0.0.1:8080", withSwagger(mux))
+	return http.ListenAndServe("127.0.0.1:8080", withBook(withSwagger(mux)))
 }
 
 func registerRoutes(ctx context.Context, mux *runtime.ServeMux, conn *grpc.ClientConn) error {

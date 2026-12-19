@@ -28,7 +28,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type CardImportServiceClient interface {
-	// Импортировать визитку (заглушка генерирует случайный контакт)
+	// Импортировать визитку (image содержит JPG или PNG в Base64)
 	ImportCard(ctx context.Context, in *ImportCardRequest, opts ...grpc.CallOption) (*CardImport, error)
 	// Получить результат импорта
 	GetImport(ctx context.Context, in *GetImportRequest, opts ...grpc.CallOption) (*CardImport, error)
@@ -78,7 +78,7 @@ func (c *cardImportServiceClient) GetImports(ctx context.Context, in *GetImports
 // All implementations must embed UnimplementedCardImportServiceServer
 // for forward compatibility.
 type CardImportServiceServer interface {
-	// Импортировать визитку (заглушка генерирует случайный контакт)
+	// Импортировать визитку (image содержит JPG или PNG в Base64)
 	ImportCard(context.Context, *ImportCardRequest) (*CardImport, error)
 	// Получить результат импорта
 	GetImport(context.Context, *GetImportRequest) (*CardImport, error)

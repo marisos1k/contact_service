@@ -39,7 +39,7 @@
         ]
       },
       "post": {
-        "summary": "Импортировать визитку (заглушка генерирует случайный контакт)",
+        "summary": "Импортировать визитку (image содержит JPG или PNG в Base64)",
         "operationId": "CardImportService_ImportCard",
         "responses": {
           "200": {

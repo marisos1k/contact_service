@@ -7,7 +7,7 @@ option go_package = "cards_service/contact-service/internal/cardimport/pb";
 import "google/api/annotations.proto";
 
 service CardImportService {
-    // Импортировать визитку (заглушка генерирует случайный контакт)
+    // Импортировать визитку (image содержит JPG или PNG в Base64)
     rpc ImportCard(ImportCardRequest) returns (CardImport) {
         option (google.api.http) = {
             post: "/imports"

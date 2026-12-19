@@ -9,8 +9,11 @@ import (
 	events "cards_service/contact-service/internal/models"
 )
 
-func (s *ImportService) ImportCard(ctx context.Context) (*models.CardImport, error) {
-	contact := recognize()
+func (s *ImportService) ImportCard(ctx context.Context, image string) (*models.CardImport, error) {
+	contact, err := recognize(ctx, image)
+	if err != nil {
+		return nil, err
+	}
 	item := &models.CardImport{
 		Name:   contact.Name,
 		Phone:  contact.Phone,
@@ -33,6 +36,7 @@ func (s *ImportService) process(id int64, contact events.Contact) {
 
 	contactID, exists, err := s.client.CheckDuplicate(ctx, contact.Phone)
 	if err != nil {
+		s.fail(id, err)
 		return
 	}
 	if exists {

@@ -2,6 +2,22 @@
 
 Contact Service хранит контакты в PostgreSQL и кеширует их в Redis. Card Import Service принимает визитки и хранит историю импорта в отдельной базе. У каждого сервиса свой REST-вход через grpc-gateway и свой Swagger.
 
+## Веб-форма и телефонная книга
+
+Запустите PostgreSQL с базой `contacts` и проверьте настройки в `config.yaml`. Для запуска формы из PowerShell достаточно одной команды в папке бэкенда.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\book.ps1
+```
+
+Откройте http://127.0.0.1:8080/ и выберите фотографию в формате JPG или PNG размером до 10 МБ и 25 Мп. Исправьте ошибки распознавания и нажмите «Сохранить контакт». Обязательны имя и телефон. Дубли проверяются по точному совпадению номера. Фотографии обрабатываются в памяти. Для остановки нажмите Ctrl+C.
+
+Скрипт собирает Go-приложение с интерфейсом из `internal/bootstrap/web` и запускает `ocr_server.py` на порту 8090. Нужен соседний каталог `card-generator` либо путь к нему в переменной `CARD_PROJECT`. В нём используются `model_module/.venv`, `best_model.pth` из model_module, `runs/unet2.pth` и `runs/ocr3.pth`. У каждой категории берётся первая распознанная строка.
+
+В режиме `BOOK_ONLY=1` форма обращается к `POST /recognize` с байтами фото, затем после подтверждения вызывает `POST /contacts/check-duplicate` и `POST /contacts`. Список берётся из `GET /contacts`. Kafka, история импорта и Redis в этом сценарии не требуются.
+
+Для автоматического импорта через Kafka запустите вместо скрипта оба Go-сервиса по инструкции ниже и отдельно запустите `..\card-generator\model_module\.venv\Scripts\python.exe ocr_server.py`. В `POST http://127.0.0.1:8082/imports` передайте JSON с полем `image` в Base64 без префикса data URL. Этот путь сохраняет данные автоматически без ручной проверки.
+
 ## Обычный запуск в Windows
 
 Если PostgreSQL, Kafka и Redis уже работают, открой PowerShell и выполни
